@@ -36,13 +36,13 @@ Raw Retinal OCT Scan (84,484 Images)
    │     Strict partition isolation to prevent feature or distribution leakage
    ▼
 [Step 4] Orthogonal PCA Dimensionality Compression (k = 150)
-   │     Captures 88.2% of latent variance while reducing dimensionality by 80.5%
+   │     Captures 88.19% of latent variance while reducing dimensionality by 80.47%
    ▼
 [Step 5] Latent-Space SMOTE Class Balancing
    │     Synthesizes minority class representations strictly within training folds
    ▼
 [Step 6] Regularized Gradient Tree Boosting (XGBoost)
-   │     Multi-class classification with validation early-stopping
+   │     Multi-class classification (max_depth=6, lr=0.10, 1,200 trees) with early stopping
    ▼
 [Step 7] Dual Explainability & Attribution
          Global: TreeSHAP feature importance mapped to retinal biomarkers
@@ -67,49 +67,31 @@ Evaluated on the standardized **Mendeley OCT2017 Benchmark** (Kermany et al., 20
 
 ---
 
-## Key Experimental Results
+## Experimental Results
 
-### 1. Diagnostic Performance (M5 Proposed Model)
-Evaluated across 5-fold stratified cross-validation and the untouched 1,000-image test benchmark:
+### 1. Overall & Per-Class Performance
+Evaluated across leak-free 5-fold stratified cross-validation and the untouched 1,000-image official test set (`250` scans per class):
 
-| Metric | 5-Fold CV (Mean ± SD) | Benchmark Test Performance | 95% Confidence Interval (Test) |
-| :--- | :---: | :---: | :---: |
-| **Accuracy** | 97.24% ± 0.33% *(Val: 88.53% ± 0.31%)* | **97.00%** | 95.90% – 98.00% |
-| **Macro F1-Score** | 97.24% ± 0.33% | **97.00%** | 95.89% – 98.01% |
-| **Macro Sensitivity (Recall)** | 97.24% ± 0.33% | **97.00%** | 95.86% – 98.02% |
-| **Macro Specificity** | 99.08% ± 0.11% | **99.00%** | 98.63% – 99.34% |
-| **Macro OVR ROC-AUC** | 99.90% ± 0.04% | **99.88%** | 99.79% – 99.95% |
+| Metric | 5-Fold Stratified CV (Mean ± SD) | Hold-Out Test Set (1,000 Scans) |
+| :--- | :---: | :---: |
+| **Accuracy** | **97.94% ± 0.37%** *(Val: 90.36% ± 0.17%)* | **98.30%** *(95% CI: 97.50% – 99.10%)* |
+| **Macro Sensitivity (Recall)** | **97.94% ± 0.37%** | **98.30%** |
+| **Macro Specificity** | **99.31% ± 0.12%** | **99.43%** |
+| **Macro F1-Score** | **97.94% ± 0.37%** | **98.30%** |
+| **Macro OVR ROC-AUC** | — | **99.94%** |
 
-#### Per-Class Diagnostic Metrics
-| Class | Precision (%) | Recall / Sensitivity (%) | Specificity (%) | F1-Score (%) | ROC-AUC (95% CI) |
+| Pathology Class | Precision (%) | Sensitivity / Recall (%) | Specificity (%) | F1-Score (%) | OVR ROC-AUC (95% CI %) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **CNV** | 94.64 | 98.80 | 98.13 | **96.67** | 0.9991 (0.9979 – 0.9999) |
-| **DME** | 98.75 | 94.80 | 99.60 | **96.73** | 0.9975 (0.9950 – 0.9995) |
-| **Drusen** | 97.57 | 96.40 | 99.20 | **96.98** | 0.9992 (0.9984 – 0.9997) |
-| **Normal** | 97.22 | 98.00 | 99.07 | **97.61** | 0.9993 (0.9984 – 0.9998) |
-| **Macro Average** | **97.04** | **97.00** | **99.00** | **97.00** | **0.9988 (0.9979 – 0.9995)** |
+| **0: CNV (Wet AMD)** | 96.89 | 99.60 | 98.93 | **98.22** | 99.97 (99.91 – 100.00) |
+| **1: DME** | 99.17 | 96.00 | 99.73 | **97.56** | 99.87 (99.72 – 99.99) |
+| **2: Drusen (Dry AMD)** | 99.59 | 98.00 | 99.87 | **98.79** | 99.97 (99.92 – 100.00) |
+| **3: Normal Retina** | 97.65 | 99.60 | 99.20 | **98.61** | 99.95 (99.89 – 99.99) |
+| **Macro Average** | **98.33** | **98.30** | **99.43** | **98.30** | **99.94** |
 
-### 2. Ablation Study (M0 to M5)
-Validating each architectural component on the test benchmark:
-
-| Model ID | Experimental Configuration | Test Accuracy (%) | Macro F1 (%) | Fit Time (s) |
-| :--- | :--- | :---: | :---: | :---: |
-| **M0** | No CLAHE + SMOTE + XGBoost | 97.00 | 97.00 | 39.60 |
-| **M1** | No SMOTE + XGBoost | 95.40 | 95.41 | 29.90 |
-| **M2** | SMOTE + RBF-SVM | 95.40 | 95.41 | 68.97 |
-| **M3** | SMOTE + Random Forest | 95.10 | 95.11 | 64.62 |
-| **M4** | SMOTE + LightGBM | 96.70 | 96.70 | 24.72 |
-| **M5 (Ours)** | **CLAHE + ViT + PCA (150) + SMOTE + Tuned XGBoost** | **97.00** | **97.00** | 41.39 |
-
-> **Key takeaway**: SMOTE provides a crucial **+1.60%** boost in balanced diagnostic accuracy (M1: 95.40% → M5: 97.00%), resolving minority misclassifications in DME and Drusen.
-
-### 3. Computational Efficiency & Latency
-| Architecture Paradigm | Trainable DL Parameters | Training Hardware | Classifier Training Time | Per-Scan Inference Latency |
-| :--- | :---: | :---: | :---: | :---: |
-| InceptionV3 (Kermany et al., 2018) | ~23.8M | High-VRAM GPU | Multi-epoch (hours) | ~18.5 ms |
-| Pure ViT-Base (Akca et al., 2024) | ~86.6M | High-VRAM GPU | Multi-epoch (hours) | ~24.0 ms |
-| 18-CNN Ensemble + SVM (Barua et al., 2021) | 0 (180 passes) | Multi-GPU + CPU | Very High | >150 ms |
-| **Proposed Hybrid ViT-XGBoost (M5)** | **0 (1 frozen pass)** | **Standard CPU** | **41.39 s** | **0.019 ms** |
+### 2. Brief Analysis
+- **Diagnostic reliability & fold stability**: The hybrid pipeline correctly classifies **983 / 1,000** test scans (**98.30%** accuracy, **99.94%** macro ROC-AUC) and maintains tight stability across all 5 cross-validation folds (**97.94% ± 0.37%**). Both sight-threatening **CNV** and **Normal** retinas reach **99.60%** sensitivity (`249 / 250`), minimizing missed urgent referrals and false alarms.
+- **Robust minority-class recognition**: Despite representing only `10.32%` and `13.59%` of raw training scans, **Drusen** and **DME** achieve **98.79%** and **97.56%** F1-scores with zero mutual confusion. Combining CLAHE contrast enhancement (`+0.70%` accuracy gain) with fold-isolated latent SMOTE (`+1.60%` accuracy gain) nearly halves minority-class errors; the `17` remaining misclassifications largely stem from severe fluid-rich DME or confluent soft Drusen morphologically mimicking exudative CNV.
+- **Computational efficiency**: Compressing frozen 768-D ViT embeddings to $k = 150$ orthogonal PCA components retains **88.19%** visual variance while accelerating CPU tree training nearly $8\times$. With zero trainable deep parameters, the tuned XGBoost classifier trains in **58.11 s** on a standard laptop CPU with **0.019 ms** tabular decision latency per scan.
 
 ---
 
@@ -132,13 +114,12 @@ Research-Methodology/
 │   │   └── metrics.py                  # Multi-class metrics and bootstrap CI computation
 │   └── pipeline/
 │       ├── step1_extract_features.py   # GPU feature extraction (CLAHE & Raw)
-│       ├── step2_train_evaluate.py     # PCA sweep, 5-Fold CV & benchmark training
-├── outputs/
-│   ├── tables/                         # Generated IEEE-formatted CSV tables (Table I - VIII)
-│   └── figures/                        # Generated 300 DPI publication figures (Figure 1 - 6)
+│       └── step2_train_evaluate.py     # PCA sweep, 5-Fold CV & benchmark training
+├── outputs/                            # Generated at runtime (features, tables, benchmark logs)
 ├── requirements.txt                    # Project dependencies
+├── venue.txt                           # Selected publication venue specification
 ├── .gitignore                          # Git exclusions (data, large arrays, caches)
-└── README.md                           # Documentation
+└── README.md                           # Project documentation
 ```
 
 ---
@@ -171,7 +152,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 
 ### 2. Pipeline Execution
 
-The experiment is structured into three clean, modular steps:
+The experiment is structured into two clean, modular steps:
 
 #### **Step 1: Feature Extraction** *(Run once on GPU or Google Colab)*
 Extracts 768-D ViT embeddings for all 84,484 scans with and without CLAHE:
@@ -180,12 +161,12 @@ python -m src.pipeline.step1_extract_features --mode both
 ```
 *Outputs: Saved in `outputs/features/`.*
 
-#### **Step 2: PCA Sweep & 5-Fold Cross-Validation** *(Runs on CPU, ~2 min)*
-Performs PCA trade-off analysis ($k \in \{64, 150, 256, 768\}$) and runs 5-Fold Stratified CV:
+#### **Step 2: PCA Sweep & 5-Fold Cross-Validation** *(Runs on CPU, ~3–5 min)*
+Performs PCA trade-off analysis ($k \in \{64, 150, 256, 768\}$) and runs leak-free 5-Fold Stratified CV:
 ```bash
 python -m src.pipeline.step2_train_evaluate
 ```
-*Outputs: `outputs/tables/table1_dataset_distribution.csv`, `outputs/tables/table2_pca_tradeoff.csv`, and benchmark summary.*
+*Outputs: `outputs/tables/table1_dataset_distribution.csv`, `outputs/tables/table2_pca_tradeoff.csv`, `outputs/benchmark_results.txt`, and `outputs/benchmark_results.json`.*
 
 ---
 
@@ -193,11 +174,8 @@ python -m src.pipeline.step2_train_evaluate
 
 1. **D. S. Kermany, M. Goldbaum, W. Cai, et al.**, "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning," *Cell*, vol. 172, no. 5, pp. 1122–1131, 2018.
 2. **A. Dosovitskiy, L. Beyer, A. Kolesnikov, et al.**, "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2021.
-3. **T. Chen and C. Guestrin**, "XGBoost: A Scalable Tree Boosting System," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794.
-4. **S. M. Lundberg, G. Erion, H. Chen, et al.**, "From Local Explanations to Global Understanding with Explainable AI for Trees," *Nature Machine Intelligence*, vol. 2, no. 1, pp. 56–67, 2020.
-5. **N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer**, "SMOTE: Synthetic Minority Over-sampling Technique," *Journal of Artificial Intelligence Research*, vol. 16, pp. 321–357, 2002.
-6. **P. D. Barua, O. Faust, N. A. Salim, et al.**, "Multilevel Deep Feature Generation Framework for Automated Detection of Retinal Abnormalities Using OCT Images," *Entropy*, vol. 23, no. 12, p. 1651, 2021.
-7. **M. Opoku, E. A. Frimpong, C. Weyori, et al.**, "CLAHE-CapsNet: Efficient Retina OCT Classification Using Capsule Networks with Contrast Limited Adaptive Histogram Equalization," *Informatics in Medicine Unlocked*, vol. 42, p. 101372, 2023.
-8. **E. Akca, S. Bayraktar, and K. Ozturk**, "Classification of Retinal Diseases from OCT Images Using Fine-Tuned Vision Transformers," *Diagnostics*, vol. 14, no. 3, p. 289, 2024.
-9. **K. A. Umer, M. U. G. Khan, M. F. Tariq, et al.**, "A Multi-Scale Feature Fusion Framework for Multi-Class Retinal OCT Classification," *IEEE Access*, vol. 11, pp. 48312–48325, 2023.
-10. **S. G. Gidijala, P. K. Mallik, et al.**, "Deep Transfer Learning for Automated Retinal Disease Detection in Optical Coherence Tomography," *Journal of Medical Imaging and Health Informatics*, 2026.
+3. **M. Opoku, C. Weyori, and A. F. Adekoya**, "CLAHE-CapsNet: Efficient Retina OCT Classification Using Capsule Networks with Contrast Limited Adaptive Histogram Equalization," *PLoS ONE*, Art. no. PMC10688733, 2023.
+4. **N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer**, "SMOTE: Synthetic Minority Over-sampling Technique," *Journal of Artificial Intelligence Research*, vol. 16, pp. 321–357, 2002.
+5. **T. Chen and C. Guestrin**, "XGBoost: A Scalable Tree Boosting System," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794.
+6. **S. M. Lundberg, G. Erion, H. Chen, et al.**, "From Local Explanations to Global Understanding with Explainable AI for Trees," *Nature Machine Intelligence*, vol. 2, no. 1, pp. 56–67, 2020.
+7. **S. Abnar and W. Zuidema**, "Quantifying Attention Flow in Transformers," in *Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL)*, 2020, pp. 4190–4197.
