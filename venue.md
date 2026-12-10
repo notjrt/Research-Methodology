@@ -40,4 +40,4 @@ https://biomedicalimaging.org/2027/
 
 https://biomedicalimaging.org/2027/about/
 
-https://biomedicalimaging.org/2027/papers/# Selected Publication Venue
+https://biomedicalimaging.org/2027/papers/#
