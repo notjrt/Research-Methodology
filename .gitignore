@@ -73,3 +73,5 @@ reports/figures/*.png
 # OS generated files
 .DS_Store
 Thumbs.db
+
+report/

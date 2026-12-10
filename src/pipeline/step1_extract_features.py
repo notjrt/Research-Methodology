@@ -87,7 +87,7 @@ def extract_features_for_mode(config: dict, model: torch.nn.Module, device: torc
         all_feats, all_labels = [], []
         with torch.no_grad():
             for imgs, lbls in tqdm(loader, desc=f"{split} ({mode_tag})"):
-                imgs = imgs.to(device)
+                imgs = imgs.to(device, non_blocking=use_amp)
                 with torch.amp.autocast("cuda", enabled=use_amp):
                     feats = model(imgs)
                 all_feats.append(feats.cpu().numpy().astype(np.float32))
