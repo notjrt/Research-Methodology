@@ -1,41 +1,50 @@
 Selected Publication Venue
 
-Venue: IEEE International Symposium on Biomedical Imaging (ISBI 2027)
+Venue: IEEE International Conference on Bioinformatics and Biomedicine (IEEE BIBM)
+
+Reference Edition: IEEE BIBM 2026
 
 Type: International scientific conference
 
-Appropriate Track: Regular technical paper (full-paper submission)
+Appropriate Track: Full-length research paper — Biomedical and Health Informatics (Biomedical Image Analysis)
 
 Relevance to Our Research
 
 Our project investigates computational efficiency in retinal Optical Coherence Tomography (OCT) classification using a hybrid Vision Transformer and XGBoost framework.
 
-ISBI focuses on mathematical, algorithmic, and computational approaches to biomedical imaging. Our research is relevant because it investigates dimensionality reduction, machine learning classification, and computational efficiency in ophthalmic image analysis.
+IEEE BIBM focuses on computational methods and their applications in biology, medicine, and healthcare. Our research is relevant to its Biomedical Image Analysis and Machine Learning topics, as we investigate dimensionality reduction, classification performance, and computational efficiency in ophthalmic image analysis.
 
 How the Venue Was Identified
 
-We identified ISBI by searching for established international conferences covering biomedical image processing, medical image analysis, and machine learning.
+We identified IEEE BIBM by searching for established international IEEE conferences covering biomedical image analysis and medical machine learning. 
 
-We reviewed the conference website and its author guidelines to assess whether the subject matter aligned with our research question.
+We reviewed the conference's official call for papers, research topics, and submission guidelines to see if our paper is suitable.
 
 Reputation and Verification
 
-ISBI is jointly organised by the IEEE Signal Processing Society and the IEEE Engineering in Medicine and Biology Society.
+IEEE BIBM is an established international research conference covering bioinformatics, biomedicine, and health informatics.
 
-The conference has an established history of peer-reviewed scientific contributions in biomedical imaging.
+The conference brings together researchers from computer science, biology, medicine, mathematics, and statistics. It provides a peer-reviewed forum for presenting computational methods and applications in biomedical research.
 
-We verified its relevance and reputation through the official IEEE ISBI website, conference scope, and author instructions.
+We verified the conference's relevance and formatting requirements using the official IEEE BIBM website and its 2026 call for papers.
 
 Paper Format
 
-Our research paper is currently written in the standard IEEE Conference format, using the IEEEtran LaTeX document class with the conference option.
+Our research paper uses the standard IEEE Conference format, implemented in LaTeX with the IEEEtran document class and the conference option.
 
-The manuscript follows a two-column layout with IEEE-style section headings, numbered figures and tables, mathematical equations, and numbered references.
+The manuscript follows the IEEE two column layout, with numbered sections, figures, tables, mathematical equations, and references.
+
+The IEEE BIBM 2026 specifies a maximum of 8 pages, including the main text, figures, tables, references, and appendices.
+
+We use the published 2026 guidelines as our formatting reference.
 
 Official Sources
 
-https://biomedicalimaging.org/2027/
+IEEE BIBM Official Website:
+https://www.ieeebibm.org/
 
-https://biomedicalimaging.org/2027/about/
+IEEE BIBM 2026 — Call for Papers:
+https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html
 
-https://biomedicalimaging.org/2027/papers/
+IEEE Conference Manuscript Templates:
+https://www.ieee.org/conferences/publishing/templates.html
