@@ -1,4 +1,4 @@
-# Hybrid Vision Transformer and Gradient Boosting for Retinal OCT Classification
+# Lightweight Hybrid Vision Transformer and Regularized Gradient Boosting with Dual Explainability for Retinal OCT Classification
 
 ## Authors
 - **Jayden Tan**
@@ -180,10 +180,43 @@ python -m src.pipeline.ablation_and_figures
 
 ## References
 
-1. **D. S. Kermany, M. Goldbaum, W. Cai, et al.**, "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning," *Cell*, vol. 172, no. 5, pp. 1122–1131, 2018.
-2. **A. Dosovitskiy, L. Beyer, A. Kolesnikov, et al.**, "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2021.
-3. **M. Opoku, C. Weyori, and A. F. Adekoya**, "CLAHE-CapsNet: Efficient Retina OCT Classification Using Capsule Networks with Contrast Limited Adaptive Histogram Equalization," *PLoS ONE*, Art. no. PMC10688733, 2023.
-4. **N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer**, "SMOTE: Synthetic Minority Over-sampling Technique," *Journal of Artificial Intelligence Research*, vol. 16, pp. 321–357, 2002.
-5. **T. Chen and C. Guestrin**, "XGBoost: A Scalable Tree Boosting System," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794.
-6. **S. M. Lundberg, G. Erion, H. Chen, et al.**, "From Local Explanations to Global Understanding with Explainable AI for Trees," *Nature Machine Intelligence*, vol. 2, no. 1, pp. 56–67, 2020.
-7. **S. Abnar and W. Zuidema**, "Quantifying Attention Flow in Transformers," in *Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL)*, 2020, pp. 4190–4197.
+[1] D. S. Kermany, M. Goldbaum, W. Cai, et al., "Identifying medical diagnoses and treatable diseases by image-based deep learning," *Cell*, vol. 172, no. 5, pp. 1122–1131, 2018.
+
+[2] A. Wali and A. Sipani, "Effects of filters in retinal disease detection on optical coherence tomography images using machine learning classifiers," *International Journal of Innovations in Science and Technology*, vol. 6, no. 1, pp. 83–97, 2024.
+
+[3] A. Dosovitskiy, L. Beyer, A. Kolesnikov, et al., "An image is worth 16x16 words: Transformers for image recognition at scale," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2021.
+
+[4] E. Akça, Z. Garip, E. Ekinci, and F. Atban, "Automated classification of CNV, DME, and Drusen from retinal OCT images using Vision Transformers: A comparative study," *Lasers in Medical Science*, vol. 39, Art. no. 140, 2024.
+
+[5] P. D. Barua et al., "Multilevel deep feature generation framework for automated detection of retinal abnormalities using OCT images," *Entropy*, vol. 23, Art. no. 1651, 2021.
+
+[6] M. Opoku, C. Weyori, and A. F. Adekoya, "CLAHE-CapsNet: Efficient retina OCT classification using capsule networks with contrast limited adaptive histogram equalization," *PLoS ONE*, 2023.
+
+[7] Y. Luo et al., "Self-supervised based clustering for retinal optical coherence tomography images," *Eye*, vol. 39, pp. 331–336, 2025.
+
+[8] A. Y. Salik et al., "Language assisted learnable hyperdimensional computing framework for retinal disease classification," *Scientific Reports*, vol. 16, 2026.
+
+[9] N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, "SMOTE: Synthetic minority over-sampling technique," *Journal of Artificial Intelligence Research*, vol. 16, pp. 321–357, 2002.
+
+[10] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, pp. 785–794, 2016.
+
+[11] S. M. Lundberg, G. Erion, H. Chen, et al., "From local explanations to global understanding with explainable AI for trees," *Nature Machine Intelligence*, vol. 2, no. 1, pp. 56–67, 2020.
+
+[12] S. Abnar and W. Zuidema, "Quantifying attention flow in transformers," in *Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL)*, pp. 4190–4197, 2020.
+
+[13] L. Fang et al., "Iterative fusion convolutional neural networks for classification of optical coherence tomography images," *Journal of Visual Communication and Image Representation*, vol. 59, pp. 327–333, 2019.
+
+[14] L. Hamid et al., "A deep learning LSTM-based approach for AMD classification using OCT images," *Neural Computing and Applications*, vol. 36, 2024.
+
+[15] P. K. Karn and W. H. Abdulla, "Dual scale twin Vision Transformer and hybrid dilated convolution-Vision Transformer for retinal OCT classification," *Computers in Biology and Medicine*, 2025.
+
+[16] R. Yusupov et al., "Patient-aware sequential partition learning with a progressive sparse mixture-of-experts architecture for imbalanced retinal OCT classification," *Medical Image Analysis*, 2026.
+
+[17] M. J. Umer, M. Sharif, M. Raza, and S. Kadry, "A deep feature fusion and selection-based retinal eye disease detection from OCT images," *Expert Systems*, vol. 40, Art. no. e13232, 2023.
+
+[18] O. Akinniyi et al., "Multi-stage classification of retinal OCT using multi-scale ensemble deep architecture," *Bioengineering*, vol. 10, Art. no. 823, 2023.
+
+[19] E. Hassan et al., "Enhanced optical coherence tomography retinal disease classification using ResNet-50 and Random Forest," *Biomedical Signal Processing and Control*, 2026.
+
+[20] K. Gidijala et al., "Leveraging CNN and transfer learning with EfficientNet for enhanced optical coherence tomography retinal disease identification," *IEEE Access*, 2026.
+
