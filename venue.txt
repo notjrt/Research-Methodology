@@ -1,24 +1,24 @@
-# Selected Publication Venue
+Selected Publication Venue
 
-**Venue:** IEEE International Symposium on Biomedical Imaging (ISBI 2027)
+Venue: IEEE International Symposium on Biomedical Imaging (ISBI 2027)
 
-**Type:** International scientific conference
+Type: International scientific conference
 
-**Appropriate Track:** Regular technical paper (full-paper submission)
+Appropriate Track: Regular technical paper (full-paper submission)
 
-## Relevance to Our Research
+Relevance to Our Research
 
 Our project investigates computational efficiency in retinal Optical Coherence Tomography (OCT) classification using a hybrid Vision Transformer and XGBoost framework.
 
 ISBI focuses on mathematical, algorithmic, and computational approaches to biomedical imaging. Our research is relevant because it investigates dimensionality reduction, machine learning classification, and computational efficiency in ophthalmic image analysis.
 
-## How the Venue Was Identified
+How the Venue Was Identified
 
 We identified ISBI by searching for established international conferences covering biomedical image processing, medical image analysis, and machine learning.
 
 We reviewed the conference website and its author guidelines to assess whether the subject matter aligned with our research question.
 
-## Reputation and Verification
+Reputation and Verification
 
 ISBI is jointly organised by the IEEE Signal Processing Society and the IEEE Engineering in Medicine and Biology Society.
 
@@ -26,7 +26,7 @@ The conference has an established history of peer-reviewed scientific contributi
 
 We verified its relevance and reputation through the official IEEE ISBI website, conference scope, and author instructions.
 
-## Paper Format
+Paper Format
 
 Our research paper is currently written in the standard **IEEE Conference format**, using the `IEEEtran` LaTeX document class with the `conference` option.
 
@@ -38,7 +38,7 @@ For an actual submission to ISBI 2027, the manuscript would need to be adapted t
 
 For our Research Methodology project, we are using the standard IEEE conference format to present our research findings.
 
-## Official Sources
+Official Sources
 
 https://biomedicalimaging.org/2027/
 
