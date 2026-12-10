@@ -14,7 +14,7 @@ Optical Coherence Tomography (OCT) is the non-invasive clinical imaging gold sta
 - **Full End-to-End Deep Learning (CNNs & Vision Transformers)**: Yields high diagnostic accuracy (>96–98%) but requires substantial GPU hardware, long multi-epoch training regimes, and functions largely as a clinical black box with high risk of overfitting on imbalanced cohorts.
 - **Traditional Machine Learning (e.g., HOG/LBP + SVM)**: Highly compute-efficient, but lacks the representational power required to resolve subtle morphological biomarkers (<80–90% accuracy).
 
-To bridge this gap, this project develops a **lightweight, clinically interpretable hybrid framework** that couples the representational strength of self-supervised Vision Transformers with the efficiency, tabular interpretability, and robust regularization of Gradient Boosted Decision Trees (XGBoost).
+To bridge this gap, this project develops a **lightweight, clinically interpretable hybrid framework** that couples the representational strength of pretrained Vision Transformers with the efficiency, tabular interpretability, and robust regularization of Gradient Boosted Decision Trees (XGBoost).
 
 ---
 
@@ -45,8 +45,8 @@ Raw Retinal OCT Scan (84,484 Images)
    │     Multi-class classification (max_depth=6, lr=0.10, 1,200 trees) with early stopping
    ▼
 [Step 7] Dual Explainability & Attribution
-         Global: TreeSHAP feature importance mapped to retinal biomarkers
-         Local:  14x14 ViT Attention Rollout overlays on morphological lesions
+         Global: Exploratory TreeSHAP attribution across top PCA components
+         Local:  14x14 ViT Attention Rollout spatial visualization
 ```
 
 ---
@@ -63,7 +63,7 @@ Evaluated on the standardized **Mendeley OCT2017 Benchmark** (Kermany et al., 20
 | **3: NORMAL** | Healthy Macular Contour | 26,315 (31.52%) | 250 (25.00%) |
 | **Total** | **All 4 Phenotypes** | **83,484 (100%)** | **1,000 (100%)** |
 
-*Note: The official 1,000-image test set remains strictly isolated and untouched during all preprocessing, PCA fitting, and SMOTE balancing to guarantee unbiased clinical evaluation.*
+*Note: All feature standardization, PCA projections, and SMOTE balancing are fitted strictly within internal training partitions; validation and test features are never used during fitting.*
 
 ---
 
@@ -114,8 +114,9 @@ Research-Methodology/
 │   │   └── metrics.py                  # Multi-class metrics and bootstrap CI computation
 │   └── pipeline/
 │       ├── step1_extract_features.py   # GPU feature extraction (CLAHE & Raw)
-│       └── step2_train_evaluate.py     # PCA sweep, 5-Fold CV & benchmark training
-├── outputs/                            # Generated at runtime (features, tables, benchmark logs)
+│       ├── step2_train_evaluate.py     # PCA sweep, 5-Fold CV & benchmark training
+│       └── ablation_and_figures.py     # Ablation study (M0-M5), Dual XAI & IEEE figures
+├── outputs/                            # Generated at runtime (features, tables, figures, logs)
 ├── requirements.txt                    # Project dependencies
 ├── venue.txt                           # Selected publication venue specification
 ├── .gitignore                          # Git exclusions (data, large arrays, caches)
@@ -152,7 +153,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 
 ### 2. Pipeline Execution
 
-The experiment is structured into two clean, modular steps:
+The core experiment runs in two modular steps, accompanied by an ablation and figure generation module:
 
 #### **Step 1: Feature Extraction** *(Run once on GPU or Google Colab)*
 Extracts 768-D ViT embeddings for all 84,484 scans with and without CLAHE:
@@ -167,6 +168,13 @@ Performs PCA trade-off analysis ($k \in \{64, 150, 256, 768\}$) and runs leak-fr
 python -m src.pipeline.step2_train_evaluate
 ```
 *Outputs: `outputs/tables/table1_dataset_distribution.csv`, `outputs/tables/table2_pca_tradeoff.csv`, `outputs/benchmark_results.txt`, and `outputs/benchmark_results.json`.*
+
+#### **Ablation Study, Dual XAI & Publication Figures** *(Runs on CPU)*
+Runs the M0–M5 internal ablation study, exports per-class ROC-AUC and error analysis tables, and generates TreeSHAP, ViT Attention Rollout, and publication figures:
+```bash
+python -m src.pipeline.ablation_and_figures
+```
+*Outputs: `outputs/tables/table3_ablation.csv` through `table8_treeshap_attribution.csv` and `outputs/figures/`.*
 
 ---
 
