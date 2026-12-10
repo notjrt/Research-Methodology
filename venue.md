@@ -32,8 +32,6 @@ Our research paper is currently written in the standard **IEEE Conference format
 
 The manuscript follows a two-column layout with IEEE-style section headings, numbered figures and tables, mathematical equations, and numbered references.
 
-For our Research Methodology project, we are using the standard IEEE conference format to present our research findings.
-
 ## Official Sources
 
 https://biomedicalimaging.org/2027/
