@@ -113,8 +113,8 @@ Research-Methodology/
 │   │   ├── seed.py                     # Deterministic random seed controller
 │   │   └── metrics.py                  # Multi-class metrics and bootstrap CI computation
 │   └── pipeline/
-│       ├── step1_extract_features.py   # GPU feature extraction (CLAHE & Raw)
-│       ├── step2_train_evaluate.py     # PCA sweep, 5-Fold CV & benchmark training
+│       ├── extract_features.py         # GPU feature extraction (CLAHE & Raw)
+│       ├── train_evaluate.py           # PCA sweep, 5-Fold CV & benchmark training
 │       └── ablation_and_figures.py     # Ablation study (M0-M5), Dual XAI & IEEE figures
 ├── outputs/                            # Generated at runtime (features, tables, figures, logs)
 ├── requirements.txt                    # Project dependencies
@@ -153,19 +153,19 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 
 ### 2. Pipeline Execution
 
-The core experiment runs in two modular steps, accompanied by an ablation and figure generation module:
+The pipeline is organized into three modular execution scripts:
 
-#### **Step 1: Feature Extraction** *(Run once on GPU or Google Colab)*
+#### **Feature Extraction** *(Run once on GPU or Google Colab)*
 Extracts 768-D ViT embeddings for all 84,484 scans with and without CLAHE:
 ```bash
-python -m src.pipeline.step1_extract_features --mode both
+python -m src.pipeline.extract_features --mode both
 ```
 *Outputs: Saved in `outputs/features/`.*
 
-#### **Step 2: PCA Sweep & 5-Fold Cross-Validation** *(Runs on CPU, ~3–5 min)*
+#### **PCA Sweep & 5-Fold Cross-Validation** *(Runs on CPU, ~3–5 min)*
 Performs PCA trade-off analysis ($k \in \{64, 150, 256, 768\}$) and runs leak-free 5-Fold Stratified CV:
 ```bash
-python -m src.pipeline.step2_train_evaluate
+python -m src.pipeline.train_evaluate
 ```
 *Outputs: `outputs/tables/table1_dataset_distribution.csv`, `outputs/tables/table2_pca_tradeoff.csv`, `outputs/benchmark_results.txt`, and `outputs/benchmark_results.json`.*
 
